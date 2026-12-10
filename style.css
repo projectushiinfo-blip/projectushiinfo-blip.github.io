@@ -1,12 +1,126 @@
-:root { --bg: #fbf6ec; --text: #2b2b2b; --sub: #6c757d; --rule: #e2d9c8; --link: #3d5afe; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1c1b19; --text: #ece7dd; --sub: #a49e93; --rule: #3a3731; --link: #8c9eff; } }
+/* Project USHI — 決まりは 00_StoreRelease/site-design.md */
+:root {
+  --bg: #ffffff; --surface: #f5f5f7; --surface-hover: #ececf0;
+  --text: #1d1d1f; --text-sub: #6e6e73; --text-faint: #86868b;
+  --line: #e5e5ea; --button: #1d1d1f;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 17px; --fs-lg: 21px;
+  --fs-xl: 28px; --fs-2xl: 40px; --fs-3xl: 56px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-pill: 999px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .12);
+  --shadow-lift: 0 16px 40px rgba(0, 0, 0, .12);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --pad-x: 32px; --band-y: 80px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --surface: #1c1c1e; --surface-hover: #2c2c2e;
+    --text: #f5f5f7; --text-sub: #a1a1a6; --text-faint: #8e8e93;
+    --line: #38383a; --button: #f5f5f7;
+    --shadow: 0 4px 24px rgba(0, 0, 0, .5);
+    --shadow-lift: 0 16px 40px rgba(0, 0, 0, .6);
+  }
+}
+@media (max-width: 639px) { :root { --pad-x: 20px; --band-y: 48px; } }
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { font-size: 1.6rem; line-height: 1.4; margin: 0 0 4px; }
-h2 { font-size: 1.1rem; margin: 2em 0 0.4em; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
-.meta { color: var(--sub); font-size: 0.9rem; margin: 0; }
-.lang { margin: 16px 0 0; font-size: 0.9rem; }
-a { color: var(--link); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: var(--fs-md); line-height: 1.7; font-weight: 400;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+
+.wrap { max-width: calc(1080px + var(--pad-x) * 2); margin: 0 auto; padding: 0 var(--pad-x); }
+
+/* ヘッダー */
+.site-header .wrap { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: var(--fs-sm); }
+.brand img { width: 28px; height: 28px; border-radius: 6px; }
+.site-nav { display: flex; gap: 24px; font-size: var(--fs-sm); }
+.site-nav a { text-decoration: none; color: var(--text-sub); }
+.site-nav a:hover { color: var(--text); }
+
+/* 英字ラベル */
+.eyebrow { margin: 0 0 8px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-sub); }
+
+/* トップの最初の帯（後ろでアプリのアイコンが流れる） */
+.hero { position: relative; overflow: hidden; min-height: 560px; display: flex; align-items: center; padding: var(--band-y) 0; }
+.hero .wrap { position: relative; z-index: 2; width: 100%; }
+.hero h1 { margin: 0; font-size: var(--fs-3xl); }
+.hero p { margin: 16px 0 0; color: var(--text-sub); font-size: var(--fs-lg); line-height: 1.5; }
+.flow { position: absolute; inset: -60px -20%; z-index: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; transform: rotate(-8deg); pointer-events: none; opacity: .5;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.flow-row { display: flex; width: max-content; animation: flow var(--dur, 50s) linear infinite; }
+.flow-row.rev { animation-direction: reverse; }
+.flow-row img { width: 104px; height: 104px; margin-right: 28px; border-radius: 22.5%; box-shadow: var(--shadow); flex: none; }
+@keyframes flow { to { transform: translateX(-50%); } }
+/* 文字が読めるように、左側を地の色でぼかす */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 32%, color-mix(in srgb, var(--bg) 40%, transparent) 50%, color-mix(in srgb, var(--bg) 60%, transparent) 64%, color-mix(in srgb, var(--bg) 88%, transparent) 82%, var(--bg) 100%); }
+@media (max-width: 639px) {
+  .hero { min-height: 440px; }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: var(--fs-md); }
+  .flow { gap: 20px; }
+  .flow-row img { width: 76px; height: 76px; margin-right: 20px; }
+  .hero::after { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+}
+
+.band { padding: 0 0 var(--band-y); }
+.band h2 { margin: 0 0 24px; font-size: var(--fs-xl); }
+
+/* アプリのカード */
+.app-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1023px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
+.app-card { display: flex; flex-direction: column; height: 100%; padding: 24px; background: var(--surface); border-radius: var(--r-lg); text-decoration: none; transition: transform .45s var(--spring), box-shadow .45s ease, background-color .2s; }
+.app-icon { width: 96px; height: 96px; border-radius: 22.5%; box-shadow: var(--shadow); transition: transform .5s var(--spring); }
+/* 触れるとポップ（マウスのある端末だけ） */
+@media (hover: hover) {
+  .app-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lift); }
+  .app-card:hover .app-icon { transform: scale(1.08) rotate(-4deg); }
+}
+.app-card:active { transform: scale(.98); transition-duration: .1s; }
+.app-card:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+/* 開いたときに順に浮かび上がる */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.hero h1, .hero p, .app-grid > li { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+.hero p { animation-delay: .08s; }
+.app-grid > li:nth-child(1) { animation-delay: .16s; }
+.app-grid > li:nth-child(2) { animation-delay: .22s; }
+.app-grid > li:nth-child(3) { animation-delay: .28s; }
+.app-grid > li:nth-child(4) { animation-delay: .34s; }
+.app-grid > li:nth-child(5) { animation-delay: .40s; }
+.app-grid > li:nth-child(n+6) { animation-delay: .46s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.app-card .app-icon { margin-bottom: 24px; }
+.app-name { margin: 0; font-size: var(--fs-lg); line-height: 1.3; }
+.app-sub { margin: 4px 0 0; color: var(--text-sub); font-size: var(--fs-sm); line-height: 1.5; }
+.app-cat { margin: auto 0 0; padding-top: 16px; color: var(--text-faint); font-size: var(--fs-xs); }
+@media (max-width: 639px) {
+  .app-grid { grid-template-columns: 1fr; gap: 12px; }
+  .app-card { flex-direction: row; align-items: center; gap: 16px; padding: 16px; }
+  .app-card .app-icon { width: 64px; height: 64px; margin: 0; flex: none; }
+  .app-name { font-size: var(--fs-md); }
+  .app-sub { margin-top: 2px; }
+  .app-cat { margin: 0; padding-top: 4px; }
+}
+
+/* フッター */
+.site-footer { background: var(--surface); padding: 32px 0; font-size: var(--fs-sm); color: var(--text-sub); }
+.site-footer p { margin: 0 0 8px; }
+.site-footer .copy { margin: 0; color: var(--text-faint); font-size: var(--fs-xs); }
+
+/* 文章のページ（サポート・プライバシーポリシー） */
+main.doc, body > main:not([class]) { max-width: calc(720px + var(--pad-x) * 2); margin: 0 auto; padding: 48px var(--pad-x) 80px; }
+body > main:not([class]) h1 { font-size: var(--fs-xl); margin: 0 0 8px; }
+body > main:not([class]) h2 { font-size: var(--fs-lg); margin: 48px 0 12px; }
+.meta { color: var(--text-sub); font-size: var(--fs-sm); margin: 0; }
+.lang { margin: 16px 0 0; font-size: var(--fs-sm); }
 ul { padding-left: 1.4em; }
-section + section { margin-top: 56px; padding-top: 24px; border-top: 2px solid var(--rule); }
+body > main:not([class]) section + section { margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--line); }
