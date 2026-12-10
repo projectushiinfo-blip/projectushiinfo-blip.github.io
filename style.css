@@ -47,7 +47,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
 .eyebrow { margin: 0 0 8px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-sub); }
 
 /* トップの最初の帯（後ろでアプリのアイコンが流れる） */
-.hero { position: relative; overflow: hidden; min-height: 560px; display: flex; align-items: center; padding: var(--band-y) 0; }
+.hero { position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: center; padding: var(--band-y) 0; margin-bottom: 16px; }
 .hero .wrap { position: relative; z-index: 2; width: 100%; }
 .hero h1 { margin: 0; font-size: var(--fs-3xl); }
 .hero p { margin: 16px 0 0; color: var(--text-sub); font-size: var(--fs-lg); line-height: 1.5; }
@@ -59,14 +59,14 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
 @keyframes flow { to { transform: translateX(-50%); } }
 /* 文字が読めるように、左側を地の色でぼかす */
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 32%, color-mix(in srgb, var(--bg) 40%, transparent) 50%, color-mix(in srgb, var(--bg) 60%, transparent) 64%, color-mix(in srgb, var(--bg) 88%, transparent) 82%, var(--bg) 100%); }
+  background: linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 78%, var(--bg) 100%), linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 32%, color-mix(in srgb, var(--bg) 40%, transparent) 50%, color-mix(in srgb, var(--bg) 60%, transparent) 64%, color-mix(in srgb, var(--bg) 88%, transparent) 82%, var(--bg) 100%); }
 @media (max-width: 639px) {
-  .hero { min-height: 440px; }
+  .hero { min-height: 340px; }
   .hero h1 { font-size: 32px; }
   .hero p { font-size: var(--fs-md); }
   .flow { gap: 20px; }
   .flow-row img { width: 76px; height: 76px; margin-right: 20px; }
-  .hero::after { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  .hero::after { background: linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 78%, var(--bg) 100%), color-mix(in srgb, var(--bg) 80%, transparent); }
 }
 
 .band { padding: 0 0 var(--band-y); }
